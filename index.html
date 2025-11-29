@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Monitoring Kompos</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/paho-mqtt/1.0.1/mqttws31.min.js"></script>
+</head>
+<body>
+    <!-- Main App -->
+    <div class="container" id="mainApp">
+        <div class="header">
+            <div>
+                <div class="greeting">Selamat pagi!</div>
+                <div class="user-name">Mateus Adyatma</div>
+            </div>
+            <button class="icon-btn">👤</button>
+        </div>
+
+        <div class="connection-status" id="connectionStatus">
+            <span class="status-dot"></span>
+            <span id="statusText">Menghubungkan...</span>
+        </div>
+
+        <div class="phase-card" id="phaseCard">
+            <div class="phase-label">FASE : <span id="phaseName">TERMOFILIK</span></div>
+            <div class="phase-desc" id="phaseDesc">Proses dekomposisi aktif. Suhu tinggi sedang tumbuh pesat!</div>
+        </div>
+
+        <div class="readings">
+            <div class="reading-card">
+                <div class="reading-label">SUHU</div>
+                <div>
+                    <span class="reading-value" id="temperature">--</span>
+                    <span class="reading-unit">°C</span>
+                </div>
+            </div>
+            <div class="reading-card">
+                <div class="reading-label">KELEMBABAN</div>
+                <div>
+                    <span class="reading-value" id="humidity">--</span>
+                    <span class="reading-unit">%</span>
+                </div>
+            </div>
+        </div>
+
+        <div class="readings">
+            <div class="reading-card">
+                <div class="reading-label">BERAT KERING</div>
+                <div>
+                    <span class="reading-value" id="dryWeight">--</span>
+                    <span class="reading-unit">gr</span>
+                </div>
+            </div>
+            <div class="reading-card">
+                <div class="reading-label">BERAT BASAH</div>
+                <div>
+                    <span class="reading-value" id="wetWeight">--</span>
+                    <span class="reading-unit">gr</span>
+                </div>
+            </div>
+        </div>
+
+        <div class="control-section">
+            <div class="control-item">
+                <span class="control-label">KIPAS AERASI</span>
+                <label class="toggle-switch">
+                    <input type="checkbox" id="fanToggle">
+                    <span class="slider"></span>
+                </label>
+            </div>
+            <div class="control-item">
+                <span class="control-label">POMPA AIR</span>
+                <label class="toggle-switch">
+                    <input type="checkbox" id="pumpToggle">
+                    <span class="slider"></span>
+                </label>
+            </div>
+        </div>
+
+        <div class="log-section">
+            <div class="log-title">Log Aktifitas</div>
+            <div class="log-container" id="logContainer">
+                <div class="log-item">
+                    <div>Menunggu koneksi MQTT...</div>
+                    <div class="log-time">--:--</div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
